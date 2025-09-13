@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <header class="calculator-header">
+            <h1>Scientific Calculator</h1>
+            <div class="mode-indicators">
+                <span id="memoryIndicator" class="indicator hidden">M</span>
+                <span id="angleMode" class="indicator">DEG</span>
+            </div>
+        </header>
+
+        <div class="display-section">
+            <div class="expression-display" id="expressionDisplay">0</div>
+            <div class="result-display" id="resultDisplay">0</div>
+            <button class="copy-btn" id="copyBtn" title="Click to copy result">📋</button>
+        </div>
+
+        <div class="calculator-body">
+            <div class="button-grid">
+                <!-- Scientific Functions Column -->
+                <div class="function-column">
+                    <button class="btn btn-function" data-function="sin">sin</button>
+                    <button class="btn btn-function" data-function="cos">cos</button>
+                    <button class="btn btn-function" data-function="tan">tan</button>
+                    <button class="btn btn-function" data-function="ln">ln</button>
+                    <button class="btn btn-function" data-function="log">log</button>
+                    <button class="btn btn-function" data-function="sqrt">√</button>
+                    <button class="btn btn-function" data-function="cbrt">∛</button>
+                </div>
+
+                <!-- Main Calculator Grid -->
+                <div class="main-grid">
+                    <!-- Row 1 -->
+                    <button class="btn btn-utility" data-action="toggleMode">DEG</button>
+                    <button class="btn btn-utility" data-action="allClear">AC</button>
+                    <button class="btn btn-utility" data-action="clear">C</button>
+                    <button class="btn btn-utility" data-action="backspace">⌫</button>
+                    
+                    <!-- Row 2 -->
+                    <button class="btn btn-function" data-function="factorial">x!</button>
+                    <button class="btn btn-operator" data-operator="(">(</button>
+                    <button class="btn btn-operator" data-operator=")">)</button>
+                    <button class="btn btn-operator" data-operator="/">÷</button>
+                    
+                    <!-- Row 3 -->
+                    <button class="btn btn-function" data-function="power">x^y</button>
+                    <button class="btn btn-number" data-number="7">7</button>
+                    <button class="btn btn-number" data-number="8">8</button>
+                    <button class="btn btn-number" data-number="9">9</button>
+                    
+                    <!-- Row 4 -->
+                    <button class="btn btn-function" data-function="square">x²</button>
+                    <button class="btn btn-number" data-number="4">4</button>
+                    <button class="btn btn-number" data-number="5">5</button>
+                    <button class="btn btn-number" data-number="6">6</button>
+                    
+                    <!-- Row 5 -->
+                    <button class="btn btn-function" data-function="exp">e^x</button>
+                    <button class="btn btn-number" data-number="1">1</button>
+                    <button class="btn btn-number" data-number="2">2</button>
+                    <button class="btn btn-number" data-number="3">3</button>
+                    
+                    <!-- Row 6 -->
+                    <button class="btn btn-constant" data-constant="pi">π</button>
+                    <button class="btn btn-number span-2" data-number="0">0</button>
+                    <button class="btn btn-operator" data-operator=".">.</button>
+                </div>
+
+                <!-- Operations Column -->
+                <div class="operations-column">
+                    <button class="btn btn-operator" data-operator="*">×</button>
+                    <button class="btn btn-operator" data-operator="-">-</button>
+                    <button class="btn btn-operator" data-operator="+">+</button>
+                    <button class="btn btn-equals span-2" data-action="equals">=</button>
+                </div>
+
+                <!-- Memory Functions Column -->
+                <div class="memory-column">
+                    <button class="btn btn-memory" data-memory="clear">MC</button>
+                    <button class="btn btn-memory" data-memory="recall">MR</button>
+                    <button class="btn btn-memory" data-memory="store">MS</button>
+                    <button class="btn btn-memory" data-memory="add">M+</button>
+                    <button class="btn btn-memory" data-memory="subtract">M-</button>
+                    <button class="btn btn-constant" data-constant="e">e</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <button class="history-toggle" id="historyToggle">History ▼</button>
+            <div class="history-panel hidden" id="historyPanel">
+                <div class="history-header">
+                    <span>Calculation History</span>
+                    <button class="clear-history" id="clearHistory">Clear</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="no-history">No calculations yet</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
